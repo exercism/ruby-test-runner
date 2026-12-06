@@ -5,13 +5,13 @@ git_source(:github) do |repo_name|
   "https://github.com/#{repo_name}.git"
 end
 
-ruby '3.3.0'
+ruby '4.0.4'
 
 gem "mandate", "~> 1.0.0"
 gem 'rake'
 gem 'mutex_m'
-gem 'json', '~> 2.6.1'
-gem 'minitest', '~> 5.11.3'
+gem 'json'
+gem 'minitest', '~> 5.27'
 
 group :test do
   gem 'mocha'
