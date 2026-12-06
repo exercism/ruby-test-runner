@@ -17,8 +17,10 @@ class ExtractFailureErrorMessage
     "#{err_msg}\n\nTraceback (most recent call first):\n#{trace}"
   end
 
+  # Minitest removes the working directory from the paths in the
+  # backtrace, but not from the failure's location, so remove it here too.
   memoize
   def solution_filepath
-    failure.location.split(":").first
+    failure.location.split(":").first.delete_prefix("#{Dir.pwd}/")
   end
 end
