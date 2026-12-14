@@ -1,7 +1,16 @@
 require 'mandate'
 require 'json'
 
-gem 'minitest'
+# Ruby 4.0 ships Minitest 6, which would otherwise be loaded here.
+# Students run their tests with Minitest 5, as the Ruby track does,
+# so keep this in step with the version in the Gemfile.
+gem 'minitest', '~> 5.27'
+
+# Minitest auto-loads plugins from every installed gem. Minitest 6's
+# plugins would load Minitest 6 on top of Minitest 5, so turn this off.
+# The runner registers the two plugins it uses (exercism and pride) itself.
+ENV["MT_NO_PLUGINS"] = "1"
+
 require "minitest/autorun"
 require "minitest/pride_plugin"
 
