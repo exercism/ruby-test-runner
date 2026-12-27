@@ -12,6 +12,21 @@ For example:
 ./bin/run.sh two-fer ~/solution-238382y7sds7fsadfasj23j/ ~/solution-238382y7sds7fsadfasj23j/output
 ```
 
+## Features
+
+Every `results.json` has a `features` key, which lists the features supported by this test runner.
+It takes the place of the `version` key.
+
+```json
+"features": {
+  "tests": ["results_per_test"]
+}
+```
+
+| Feature | Meaning |
+|---|---|
+| `tests.results_per_test` | `results.json` has a result for each test. |
+
 ## Running the tests
 
 Before running the tests, first install the dependencies:

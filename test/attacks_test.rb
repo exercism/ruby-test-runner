@@ -4,7 +4,7 @@ class AttacksTest < Minitest::Test
   def test_large_output_is_truncated
     assert_fixture(
       :attack_large_output, {
-        version: 2,
+        features: { tests: ["results_per_test"] },
         status: :fail,
         message: nil,
         tests: [
