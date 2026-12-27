@@ -18,7 +18,7 @@ class TestRunner
 
     def json
       {
-        version: 2,
+        features: { tests: ["results_per_test"] },
         status:,
         message:,
         tests:
